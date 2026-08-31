@@ -320,7 +320,7 @@ def test_cli_output_dir(mocker, cli_runner, output_dir_flag, output_dir) -> None
         False,
         replay=False,
         overwrite_if_exists=False,
-        recurse_submodules=False,
+        recurse_submodules=True,
         skip_if_file_exists=False,
         output_dir=output_dir,
         config_file=None,
