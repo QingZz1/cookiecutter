@@ -218,7 +218,7 @@ def overwrite_cli_flag(request):
 
 def test_user_config_recurse_submodules(mocker, cli_runner, user_config_path):
     """Test cli invocation works with `recurse-submodules` option."""
-    mock_cookiecutter = mocker.patch('cookiecutter.cli.cookiecutter')
+    mock_cookiecutter = mocker.patch('cookiecutter.cli.main')
 
     template_path = 'tests/fake-repo-pre/'
     result = cli_runner(template_path, '--config-file', user_config_path,
@@ -239,7 +239,9 @@ def test_user_config_recurse_submodules(mocker, cli_runner, user_config_path):
         extra_context=None,
         password=None,
         directory=None,
+        skip_if_file_exists=False,
         accept_hooks=True,
+        keep_project_on_failure=False,
     )
 
 @pytest.mark.usefixtures('remove_fake_project_dir')
