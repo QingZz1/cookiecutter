@@ -236,7 +236,7 @@ def test_user_config_recurse_submodules(mocker, cli_runner, user_config_path):
         output_dir='.',
         config_file=user_config_path,
         default_config=False,
-        extra_context=None,
+        extra_context=(),
         password=None,
         directory=None,
         accept_hooks=True,
